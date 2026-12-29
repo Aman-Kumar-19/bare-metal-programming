@@ -1,15 +1,15 @@
-#include "i2c.h"
+#include "i2c_drv.h"
 #include "pic32cx1025sg61128.h"
 
 
 static void i2c_clock_init(void)
 {
-    MCLK_REGS->MCLK_APBAMASK |= MCLK_APBDMASK_SERCOM6_Msk;
+    MCLK_REGS->MCLK_APBDMASK |= MCLK_APBDMASK_SERCOM6_Msk;
 
     GCLK_REGS->GCLK_PCHCTRL[SERCOM6_GCLK_ID_CORE] =
     GCLK_PCHCTRL_GEN_GCLK0 | GCLK_PCHCTRL_CHEN_Msk;
 
-    while (!(GCLK_REGS->GCLK_PCHCTRL[SERCOM6_GCLK_ID_CORE] =
+    while (!(GCLK_REGS->GCLK_PCHCTRL[SERCOM6_GCLK_ID_CORE] &
              GCLK_PCHCTRL_CHEN_Msk));
 }
 

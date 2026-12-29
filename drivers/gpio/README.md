@@ -13,8 +13,8 @@ The driver provides a clean API for configuring pin direction, controlling outpu
 ---
 
 ## 📂 Files
-- `gpio.c` – GPIO driver implementation
-- `gpio.h` – Public GPIO API
+- `gpio_drv.c` – GPIO driver implementation
+- `gpio_drv.h` – Public GPIO API
 
 ---
 

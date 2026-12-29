@@ -41,12 +41,6 @@ This repository is designed to help you:
 
 Before your firmware runs, the MCU executes a precise sequence of **hardware + startup logic**.
 
-### 🖼️ Overview
-
-![Boot Flow](notes/images/boot_flow.png)
-
----
-
 ### ⚡ Execution Flow
 
 ```
@@ -74,7 +68,6 @@ main()
 
 👉 Deep dive:
 
-* [`notes/BOOT_FLOW.md`](notes/BOOT_FLOW.md)
 * [`notes/RESET_TO_MAIN_FLOW.md`](notes/RESET_TO_MAIN_FLOW.md)
 
 ---
@@ -155,30 +148,28 @@ main()
 ## 🛠️ Repository Structure
 
 ```
-bare-metal-programming-guide/
+bare-metal-programming/
 ├── drivers/               # Register-level peripheral drivers
 │   ├── gpio/
 │   ├── timer_counter/
-│   ├── sercom_drv/
-│   ├── i2c_drv/
-│   └── rtc_timer_drv/
+│   ├── sercom/
+│   ├── i2c/
+│   └── rtc_timer/
 │
 ├── examples/              # Minimal, focused application examples
 │   ├── gpio_blink/
 │   └── sercom7_usart_echo/
 │
 ├── notes/                 # Deep technical explanations
-│   ├── BOOT_FLOW.md
 │   ├── RESET_TO_MAIN_FLOW.md
 │   ├── CLOCK_SYSTEM.md
-│   ├── CPU_CORE.md
+│   ├── CPU _CORE.md
 │   ├── INTERRUPTS_&_NVIC.md
-│   ├── SYSTEM_ARCHITECTURE_&_MEMORY_MAP.md
+│   ├── SYSTEM_ARCHITECTURE & MEMORY_MAP.md
 │   ├── debugging-peripherals.md
 │   ├── nvram-manager.md
 │   └── Can_Bus–Bare-metal_Learning_Notes.md
 │
-├── tools/                 # Diagrams, helper scripts, utilities
 └── README.md
 ```
 

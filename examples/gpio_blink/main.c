@@ -14,10 +14,10 @@
 /* --------------------------------------------------
  * LED pin configuration
  * -------------------------------------------------- */
-#define LED1_PORT   GPIO_PORT_C
+#define LED1_PORT   GPIO_PORT2
 #define LED1_PIN    21    /* PC21 */
 
-#define LED2_PORT   GPIO_PORT_A
+#define LED2_PORT   GPIO_PORT0
 #define LED2_PIN    16    /* PA16 */
 
 /* --------------------------------------------------
