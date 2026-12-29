@@ -69,6 +69,7 @@ main()
 👉 Deep dive:
 
 * [`notes/RESET_TO_MAIN_FLOW.md`](notes/RESET_TO_MAIN_FLOW.md)
+* [`notes/LINKER_SCRIPT_AND_MEMORY_INIT.md`](notes/LINKER_SCRIPT_AND_MEMORY_INIT.md)
 
 ---
 
@@ -162,6 +163,7 @@ bare-metal-programming/
 │
 ├── notes/                 # Deep technical explanations
 │   ├── RESET_TO_MAIN_FLOW.md
+│   ├── LINKER_SCRIPT_AND_MEMORY_INIT.md
 │   ├── CLOCK_SYSTEM.md
 │   ├── CPU _CORE.md
 │   ├── INTERRUPTS_&_NVIC.md
