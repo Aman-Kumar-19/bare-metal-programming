@@ -159,10 +159,12 @@ bare-metal-programming/
 │   ├── timer_counter/
 │   ├── sercom/
 │   ├── i2c/
+│   ├── spi/
 │   └── rtc_timer/
 │
 ├── examples/              # Minimal, focused application examples
 │   ├── gpio_blink/
+│   ├── spi_loopback/
 │   └── sercom7_usart_echo/
 │
 ├── notes/                 # Deep technical explanations
