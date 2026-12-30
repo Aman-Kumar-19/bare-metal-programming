@@ -108,6 +108,8 @@ main()
 * Bit manipulation techniques
 * Safe register write patterns
 
+👉 Deep dive: [`notes/REGISTER_LEVEL_PROGRAMMING.md`](notes/REGISTER_LEVEL_PROGRAMMING.md)
+
 ---
 
 ### 5️⃣ Interrupts & NVIC
@@ -148,6 +150,8 @@ main()
 * Scalable folder structure
 * Maintainable coding practices
 
+👉 Deep dive: [`notes/FIRMWARE_ARCHITECTURE.md`](notes/FIRMWARE_ARCHITECTURE.md)
+
 ---
 
 ## 🛠️ Repository Structure
@@ -171,6 +175,11 @@ bare-metal-programming/
 │   ├── RESET_TO_MAIN_FLOW.md
 │   ├── ADC_POLLING_VS_DMA.md
 │   ├── DEBUGGING_BEFORE_MAIN.md
+│   ├── REGISTER_LEVEL_PROGRAMMING.md
+│   ├── FIRMWARE_ARCHITECTURE.md
+│   ├── DMA.md
+│   ├── RTOS_VS_BARE_METAL.md
+│   ├── DEBUGGING_CASE_STUDIES.md
 │   ├── LINKER_SCRIPT_AND_MEMORY_INIT.md
 │   ├── CLOCK_SYSTEM.md
 │   ├── CPU _CORE.md
@@ -274,6 +283,12 @@ These concepts directly apply to:
 * DMA and advanced peripherals
 * RTOS vs Bare-metal comparison
 * Real debugging case studies
+
+👉 Already covered:
+
+* [`notes/DMA.md`](notes/DMA.md)
+* [`notes/RTOS_VS_BARE_METAL.md`](notes/RTOS_VS_BARE_METAL.md)
+* [`notes/DEBUGGING_CASE_STUDIES.md`](notes/DEBUGGING_CASE_STUDIES.md)
 
 ---
 
