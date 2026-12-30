@@ -126,6 +126,8 @@ main()
 * Accuracy and timing issues
 * Real debugging scenarios
 
+👉 Deep dive: [`notes/ADC_POLLING_VS_DMA.md`](notes/ADC_POLLING_VS_DMA.md)
+
 ---
 
 ### 7️⃣ Debugging Techniques
@@ -163,6 +165,7 @@ bare-metal-programming/
 │
 ├── notes/                 # Deep technical explanations
 │   ├── RESET_TO_MAIN_FLOW.md
+│   ├── ADC_POLLING_VS_DMA.md
 │   ├── LINKER_SCRIPT_AND_MEMORY_INIT.md
 │   ├── CLOCK_SYSTEM.md
 │   ├── CPU _CORE.md
