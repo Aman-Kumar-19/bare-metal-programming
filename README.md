@@ -137,6 +137,8 @@ main()
 * Peripheral failures
 * DMA and interrupt traps
 
+👉 Deep dive: [`notes/DEBUGGING_BEFORE_MAIN.md`](notes/DEBUGGING_BEFORE_MAIN.md)
+
 ---
 
 ### 8️⃣ Clean Firmware Architecture
@@ -166,6 +168,7 @@ bare-metal-programming/
 ├── notes/                 # Deep technical explanations
 │   ├── RESET_TO_MAIN_FLOW.md
 │   ├── ADC_POLLING_VS_DMA.md
+│   ├── DEBUGGING_BEFORE_MAIN.md
 │   ├── LINKER_SCRIPT_AND_MEMORY_INIT.md
 │   ├── CLOCK_SYSTEM.md
 │   ├── CPU _CORE.md
