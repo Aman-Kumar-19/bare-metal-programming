@@ -88,36 +88,15 @@ bool i2c_start(uint8_t addr, bool read)
     I2C_SERCOM->I2CM.SERCOM_ADDR =
         (addr << 1) | (read ? 1 : 0);
 
-    if (read)
+    /* MB is set for writes (and on NACK), SB for reads */
+    while (!(I2C_SERCOM->I2CM.SERCOM_INTFLAG &
+             (SERCOM_I2CM_INTFLAG_MB_Msk | SERCOM_I2CM_INTFLAG_SB_Msk)))
     {
-        /* Wait for Slave on Bus (SB) */
-        while (!(I2C_SERCOM->I2CM.SERCOM_INTFLAG &
-                 SERCOM_I2CM_INTFLAG_SB_Msk))
-        {
-            /* If NACK during address */
-            if (I2C_SERCOM->I2CM.SERCOM_STATUS &
-                SERCOM_I2CM_STATUS_RXNACK_Msk)
-            {
-                return false;
-            }
-        }
-    }
-    else
-    {
-        /* Wait for Master on Bus (MB) */
-        while (!(I2C_SERCOM->I2CM.SERCOM_INTFLAG &
-                 SERCOM_I2CM_INTFLAG_MB_Msk))
-        {
-            /* If NACK during address */
-            if (I2C_SERCOM->I2CM.SERCOM_STATUS &
-                SERCOM_I2CM_STATUS_RXNACK_Msk)
-            {
-                return false;
-            }
-        }
+        /* Optional: timeout here */
     }
 
-    return true; /* Address ACKed */
+    /* true = address ACKed */
+    return !(I2C_SERCOM->I2CM.SERCOM_STATUS & SERCOM_I2CM_STATUS_RXNACK_Msk);
 }
 
 bool i2c_write(uint8_t data)
@@ -152,26 +131,22 @@ uint8_t i2c_read(bool ack)
         /* optional timeout */
     }
 
-    uint32_t ctrlb = I2C_SERCOM->I2CM.SERCOM_CTRLB;
-
+    /*
+     * Smart mode: reading DATA sends the ACKACT response.
+     * For an ACK this also starts reception of the next byte.
+     */
     if (ack)
     {
-        /* ACK and continue */
-        ctrlb &= ~SERCOM_I2CM_CTRLB_ACKACT_Msk;   // ACKACT = 0
-        ctrlb = (ctrlb & ~SERCOM_I2CM_CTRLB_CMD_Msk) |
-                SERCOM_I2CM_CTRLB_CMD(0x2);
+        I2C_SERCOM->I2CM.SERCOM_CTRLB &= ~SERCOM_I2CM_CTRLB_ACKACT_Msk;
     }
     else
     {
-        /* NACK and STOP */
-        ctrlb |= SERCOM_I2CM_CTRLB_ACKACT_Msk;    // ACKACT = 1
-        ctrlb = (ctrlb & ~SERCOM_I2CM_CTRLB_CMD_Msk) |
-                SERCOM_I2CM_CTRLB_CMD(0x3);
+        /* Last byte: NACK, then STOP */
+        I2C_SERCOM->I2CM.SERCOM_CTRLB |=
+            SERCOM_I2CM_CTRLB_ACKACT_Msk | SERCOM_I2CM_CTRLB_CMD(0x3);
+        while (I2C_SERCOM->I2CM.SERCOM_SYNCBUSY & SERCOM_I2CM_SYNCBUSY_SYSOP_Msk);
     }
 
-    I2C_SERCOM->I2CM.SERCOM_CTRLB = ctrlb;
-
-    /* Now read data (this triggers ACK/NACK on bus) */
     return (uint8_t)I2C_SERCOM->I2CM.SERCOM_DATA;
 }
 

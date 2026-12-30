@@ -169,6 +169,9 @@ bare-metal-programming/
 ├── examples/              # Minimal, focused application examples
 │   ├── gpio_blink/
 │   ├── spi_loopback/
+│   ├── tc_blink/
+│   ├── rtc_blink/
+│   ├── i2c_scan/
 │   └── sercom7_usart_echo/
 │
 ├── notes/                 # Deep technical explanations

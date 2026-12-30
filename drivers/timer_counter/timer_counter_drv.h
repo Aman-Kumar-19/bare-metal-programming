@@ -7,8 +7,8 @@
 /* ================= TC MODE ================= */
 typedef enum
 {
-    TC_MODE_8BIT  = 0,
-    TC_MODE_16BIT = 1,
+    TC_MODE_16BIT = 0,   /* values match the CTRLA.MODE field */
+    TC_MODE_8BIT  = 1,
     TC_MODE_32BIT = 2
 } tc_mode_t;
 

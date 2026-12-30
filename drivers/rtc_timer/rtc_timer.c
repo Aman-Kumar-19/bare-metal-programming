@@ -16,7 +16,8 @@ void RTC_Timer_Init(uint32_t compare)
     /* Configure RTC MODE0 */
     RTC_REGS->MODE0.RTC_CTRLA =
         RTC_MODE0_CTRLA_MODE_COUNT32 |
-        RTC_MODE0_CTRLA_PRESCALER_DIV1024;
+        RTC_MODE0_CTRLA_PRESCALER_DIV1024 |
+        RTC_MODE0_CTRLA_MATCHCLR_Msk;      /* restart count on match */
 
     while (RTC_REGS->MODE0.RTC_SYNCBUSY);
 

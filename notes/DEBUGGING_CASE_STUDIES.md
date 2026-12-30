@@ -34,3 +34,18 @@ It can go unnoticed because a generator field of 0 selects GCLK0.
 The GPIO example used `GPIO_PORT_C`, while the enum defines `GPIO_PORT2`.
 
 **Lesson for 3 and 4:** build every file and example, ideally automatically on each push.
+
+## 5. Wrong interrupt bits
+
+The timer callback code used `1 << channel`. For TC, bits 0 and 1 are `OVF` and `ERR`, while `MC0` and `MC1` are bits 4 and 5.
+**Lesson:** use the named masks.
+
+## 6. Enum values that do not match the register
+
+`TC_MODE_16BIT` was 1, but 1 in `CTRLA.MODE` selects 8-bit mode.
+**Lesson:** check enum values that are written straight into a register.
+
+## 7. Success reported on NACK
+
+`i2c_start()` waited for `MB` on writes. `MB` is also set when the address is not acknowledged, so the flag alone does not mean success.
+**Lesson:** after the wait, check `RXNACK`.

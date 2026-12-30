@@ -225,7 +225,8 @@ void tc_register_callback(uint8_t tc_index, uint8_t channel, void (*callback)(vo
     if(tc_index < TC_MAX && channel < TC_CHANNELS)
     {
         tc_callbacks[tc_index][channel] = callback;
-        tc_enable_interrupt(tc_index, 1 << channel);
+        tc_enable_interrupt(tc_index, TC_INTENSET_MC0_Msk << channel);
+        NVIC_EnableIRQ((IRQn_Type)(TC0_IRQn + tc_index));
     }
 }
 
@@ -235,9 +236,9 @@ void TCx_Handler(uint8_t tc_index)
     tc_registers_t *tc = tc_table[tc_index];
     for(uint8_t ch = 0; ch < TC_CHANNELS; ch++)
     {
-        if(tc->COUNT16.TC_INTFLAG & (1 << ch))
+        if(tc->COUNT16.TC_INTFLAG & (TC_INTFLAG_MC0_Msk << ch))
         {
-            tc->COUNT16.TC_INTFLAG = (1 << ch); // clear flag
+            tc->COUNT16.TC_INTFLAG = (TC_INTFLAG_MC0_Msk << ch); // clear flag
             if(tc_callbacks[tc_index][ch])
                 tc_callbacks[tc_index][ch]();   // call user callback
         }
