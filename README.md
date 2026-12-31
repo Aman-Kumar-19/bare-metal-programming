@@ -166,6 +166,8 @@ bare-metal-programming/
 │   ├── spi/
 │   └── rtc_timer/
 │
+├── build_support/         # Startup code and linker script for GCC
+│
 ├── examples/              # Minimal, focused application examples
 │   ├── gpio_blink/
 │   ├── spi_loopback/
@@ -281,17 +283,18 @@ These concepts directly apply to:
 
 ## 🛠️ Future Enhancements
 
-* Startup code (`startup.s`) breakdown
-* Linker script deep dive
-* DMA and advanced peripherals
-* RTOS vs Bare-metal comparison
-* Real debugging case studies
+* Interrupt and DMA support in the serial drivers
+* Timeouts for the remaining hardware waits
+* 8-bit and 32-bit timer modes
+* Testing on hardware
 
-👉 Already covered:
+## 🧪 Building
 
-* [`notes/DMA.md`](notes/DMA.md)
-* [`notes/RTOS_VS_BARE_METAL.md`](notes/RTOS_VS_BARE_METAL.md)
-* [`notes/DEBUGGING_CASE_STUDIES.md`](notes/DEBUGGING_CASE_STUDIES.md)
+```sh
+make DFP=<path to PIC32CX-SG61 DFP>/include CMSIS=<path to CMSIS/Core/Include>
+```
+
+Needs `arm-none-eabi-gcc` with newlib. Each example is linked into `out/<name>.elf`.
 
 ---
 

@@ -17,5 +17,6 @@ Use external pull-up resistors. The internal ones are too weak for reliable use.
 `i2c_read(false)` already sends STOP after the last byte.
 
 ## Limitations
-- Most waits have no timeout, so a stuck bus blocks the CPU
+- Transfer waits time out; setup and synchronization waits do not
+- `i2c_read()` returns `0xFF` on timeout, which cannot be told apart from data
 - Bus and arbitration errors are not handled

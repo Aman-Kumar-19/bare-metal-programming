@@ -1,0 +1,27 @@
+name: build
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi
+
+      - name: Fetch device and CMSIS headers
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/Microchip-MPLAB-Harmony/dev_packs.git "$RUNNER_TEMP/dev_packs"
+          git -C "$RUNNER_TEMP/dev_packs" sparse-checkout set Microchip/PIC32CX-SG61_DFP/1.1.122/include
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/ARM-software/CMSIS_5.git "$RUNNER_TEMP/cmsis"
+          git -C "$RUNNER_TEMP/cmsis" sparse-checkout set CMSIS/Core/Include
+
+      - name: Build examples
+        run: make DFP="$RUNNER_TEMP/dev_packs/Microchip/PIC32CX-SG61_DFP/1.1.122/include" CMSIS="$RUNNER_TEMP/cmsis/CMSIS/Core/Include"

@@ -261,6 +261,8 @@ void tc_set_oneshot(uint8_t tc_index, bool enable)
     tc_registers_t *tc = tc_table[tc_index];
     if(enable)
         tc->COUNT16.TC_CTRLBSET = TC_CTRLBSET_ONESHOT_Msk;
+    else
+        tc->COUNT16.TC_CTRLBCLR = TC_CTRLBCLR_ONESHOT_Msk;
 }
 
 void tc_set_downcount(uint8_t tc_index, bool enable)
@@ -268,4 +270,6 @@ void tc_set_downcount(uint8_t tc_index, bool enable)
     tc_registers_t *tc = tc_table[tc_index];
     if(enable)
         tc->COUNT16.TC_CTRLBSET = TC_CTRLBSET_DIR_Msk;
+    else
+        tc->COUNT16.TC_CTRLBCLR = TC_CTRLBCLR_DIR_Msk;
 }

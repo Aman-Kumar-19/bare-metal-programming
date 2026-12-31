@@ -2,6 +2,22 @@
 #include "pic32cx1025sg61128.h"
 
 
+#define I2C_TIMEOUT   100000u   /* loop iterations, not a fixed time */
+
+/* Wait for an interrupt flag. false = timed out */
+static bool i2c_wait(uint8_t flags)
+{
+    uint32_t timeout = I2C_TIMEOUT;
+
+    while (!(I2C_SERCOM->I2CM.SERCOM_INTFLAG & flags))
+    {
+        if (--timeout == 0u)
+            return false;
+    }
+    return true;
+}
+
+
 static void i2c_clock_init(void)
 {
     MCLK_REGS->MCLK_APBDMASK |= MCLK_APBDMASK_SERCOM6_Msk;
@@ -89,11 +105,8 @@ bool i2c_start(uint8_t addr, bool read)
         (addr << 1) | (read ? 1 : 0);
 
     /* MB is set for writes (and on NACK), SB for reads */
-    while (!(I2C_SERCOM->I2CM.SERCOM_INTFLAG &
-             (SERCOM_I2CM_INTFLAG_MB_Msk | SERCOM_I2CM_INTFLAG_SB_Msk)))
-    {
-        /* Optional: timeout here */
-    }
+    if (!i2c_wait(SERCOM_I2CM_INTFLAG_MB_Msk | SERCOM_I2CM_INTFLAG_SB_Msk))
+        return false;
 
     /* true = address ACKed */
     return !(I2C_SERCOM->I2CM.SERCOM_STATUS & SERCOM_I2CM_STATUS_RXNACK_Msk);
@@ -105,11 +118,8 @@ bool i2c_write(uint8_t data)
     I2C_SERCOM->I2CM.SERCOM_DATA = data;
 
     /* Wait for byte complete */
-    while (!(I2C_SERCOM->I2CM.SERCOM_INTFLAG &
-             SERCOM_I2CM_INTFLAG_MB_Msk))
-    {
-        /* Optional: timeout here */
-    }
+    if (!i2c_wait(SERCOM_I2CM_INTFLAG_MB_Msk))
+        return false;
 
     /* Check for NACK */
     if (I2C_SERCOM->I2CM.SERCOM_STATUS &
@@ -125,11 +135,8 @@ bool i2c_write(uint8_t data)
 uint8_t i2c_read(bool ack)
 {
     /* Wait for byte received */
-    while (!(I2C_SERCOM->I2CM.SERCOM_INTFLAG &
-             SERCOM_I2CM_INTFLAG_SB_Msk))
-    {
-        /* optional timeout */
-    }
+    if (!i2c_wait(SERCOM_I2CM_INTFLAG_SB_Msk))
+        return 0xFFu;   /* timed out */
 
     /*
      * Smart mode: reading DATA sends the ACKACT response.
