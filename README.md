@@ -192,6 +192,7 @@ bare-metal-programming/
 * [`DMA.md`](notes/DMA.md)
 * [`CAN_BUS_NOTES.md`](notes/CAN_BUS_NOTES.md)
 * [`nvram-manager.md`](notes/nvram-manager.md)
+* [`WATCHDOG.md`](notes/WATCHDOG.md)
 
 **Debugging**
 
@@ -209,6 +210,8 @@ bare-metal-programming/
 * [`i2c`](drivers/i2c)
 * [`spi`](drivers/spi)
 * [`rtc_timer`](drivers/rtc_timer)
+* [`watchdog`](drivers/watchdog)
+* [`can`](drivers/can)
 
 All use direct register access. They have not all been tested on hardware.
 
@@ -225,6 +228,9 @@ All use direct register access. They have not all been tested on hardware.
 | [`i2c_scan`](examples/i2c_scan) | Device discovery on I2C |
 | [`sercom7_usart_echo`](examples/sercom7_usart_echo) | Blocking serial echo |
 | [`uart_rx_interrupt`](examples/uart_rx_interrupt) | Serial receive with a ring buffer |
+| [`pwm_led_fade`](examples/pwm_led_fade) | PWM duty cycle from a timer |
+| [`watchdog_reset`](examples/watchdog_reset) | Watchdog reset and its detection |
+| [`can_loopback`](examples/can_loopback) | CAN send and receive in loopback |
 
 ---
 
