@@ -398,7 +398,7 @@ flowchart TD
 ## 🔗 Related Notes
 
 * Boot Overview → `BOOT_FLOW.md`
-* Memory Layout → `SYSTEM_ARCHITECTURE_&_MEMORY_MAP.md`
+* Memory Layout → `SYSTEM_ARCHITECTURE_AND_MEMORY_MAP.md`
 * Clock Issues → `CLOCK_SYSTEM.md`
 * Debugging → `debugging-peripherals.md`
 

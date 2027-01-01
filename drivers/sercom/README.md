@@ -78,14 +78,14 @@ Step 6: **Enable USART**
 ----
 ## 🔧 Current Driver Features
 -  Blocking TX & RX
+- Interrupt-driven RX with a 64-byte ring buffer (holds 63 bytes, extra bytes are dropped)
 - Register-level implementation
 - No Harmony / ASF dependency
 - Lightweight & bare-metal
 - Easy to extend to interrupts or DMA
 ---
 ## 🚀 Future Improvements (Planned)
-- Interrupt-based RX/TX
-- Ring buffer support
+- Interrupt-based TX
 - DMA support
 - SERCOM-generic driver (SERCOMx)
 - Power-saving sleep support

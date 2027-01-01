@@ -6,6 +6,12 @@
 #define SERCOM7_GCLK_ID    37
 #define SERCOM_SLOW_GCLK   3
 #define SERCOM_REF_FREQ    48000000UL   // 48 MHz reference clock
+#define RX_BUFFER_SIZE     64u          // must be a power of two
+
+/* Filled by the ISR, emptied by the application */
+static volatile uint8_t rx_buffer[RX_BUFFER_SIZE];
+static volatile uint32_t rx_head;
+static volatile uint32_t rx_tail;
 
 /* ===================== Local Helpers ===================== */
 
@@ -150,5 +156,40 @@ void SERCOM7_USART_WriteString(const char *str)
     while (*str)
     {
         SERCOM7_USART_WriteByte((uint8_t)*str++);
+    }
+}
+
+/**
+ * @brief Enable the receive complete interrupt
+ */
+void SERCOM7_USART_EnableRxInterrupt(void)
+{
+    rx_head = 0u;
+    rx_tail = 0u;
+
+    SERCOM7_REGS->USART_INT.SERCOM_INTENSET = SERCOM_USART_INT_INTENSET_RXC_Msk;
+    NVIC_EnableIRQ(SERCOM7_2_IRQn);          /* line 2 = RXC */
+}
+
+bool SERCOM7_USART_TryReadByte(uint8_t *data)
+{
+    if (rx_head == rx_tail)
+        return false;
+
+    *data = rx_buffer[rx_tail];
+    rx_tail = (rx_tail + 1u) & (RX_BUFFER_SIZE - 1u);
+    return true;
+}
+
+void SERCOM7_2_Handler(void)
+{
+    /* Reading DATA clears RXC */
+    uint8_t data = (uint8_t)SERCOM7_REGS->USART_INT.SERCOM_DATA;
+    uint32_t next = (rx_head + 1u) & (RX_BUFFER_SIZE - 1u);
+
+    if (next != rx_tail)          /* drop the byte if the buffer is full */
+    {
+        rx_buffer[rx_head] = data;
+        rx_head = next;
     }
 }

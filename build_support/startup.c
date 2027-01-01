@@ -24,6 +24,7 @@ void TC4_Handler(void)            WEAK_DEFAULT;
 void TC5_Handler(void)            WEAK_DEFAULT;
 void TC6_Handler(void)            WEAK_DEFAULT;
 void TC7_Handler(void)            WEAK_DEFAULT;
+void SERCOM7_2_Handler(void)      WEAK_DEFAULT;
 
 void Reset_Handler(void)
 {
@@ -52,6 +53,7 @@ const DeviceVectors vector_table =
     .pfnSVCall_Handler         = (void *)SVCall_Handler,
     .pfnPendSV_Handler         = (void *)PendSV_Handler,
     .pfnSysTick_Handler        = (void *)SysTick_Handler,
+    .pfnSERCOM7_2_Handler      = (void *)SERCOM7_2_Handler,
     .pfnTC0_Handler            = (void *)TC0_Handler,
     .pfnTC1_Handler            = (void *)TC1_Handler,
     .pfnTC2_Handler            = (void *)TC2_Handler,

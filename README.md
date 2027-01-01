@@ -158,90 +158,73 @@ main()
 
 ```
 bare-metal-programming/
-├── drivers/               # Register-level peripheral drivers
-│   ├── gpio/
-│   ├── timer_counter/
-│   ├── sercom/
-│   ├── i2c/
-│   ├── spi/
-│   └── rtc_timer/
-│
-├── build_support/         # Startup code and linker script for GCC
-│
-├── examples/              # Minimal, focused application examples
-│   ├── gpio_blink/
-│   ├── spi_loopback/
-│   ├── tc_blink/
-│   ├── rtc_blink/
-│   ├── i2c_scan/
-│   └── sercom7_usart_echo/
-│
-├── notes/                 # Deep technical explanations
-│   ├── RESET_TO_MAIN_FLOW.md
-│   ├── ADC_POLLING_VS_DMA.md
-│   ├── DEBUGGING_BEFORE_MAIN.md
-│   ├── REGISTER_LEVEL_PROGRAMMING.md
-│   ├── FIRMWARE_ARCHITECTURE.md
-│   ├── DMA.md
-│   ├── RTOS_VS_BARE_METAL.md
-│   ├── DEBUGGING_CASE_STUDIES.md
-│   ├── LINKER_SCRIPT_AND_MEMORY_INIT.md
-│   ├── CLOCK_SYSTEM.md
-│   ├── CPU _CORE.md
-│   ├── INTERRUPTS_&_NVIC.md
-│   ├── SYSTEM_ARCHITECTURE & MEMORY_MAP.md
-│   ├── debugging-peripherals.md
-│   ├── nvram-manager.md
-│   └── Can_Bus–Bare-metal_Learning_Notes.md
-│
+├── drivers/           # Register-level peripheral drivers
+├── examples/          # Small application examples
+├── notes/             # Technical explanations
+├── build_support/     # Startup code and linker script for GCC
+├── .github/           # Build check
+├── Makefile
 └── README.md
 ```
 
 ---
 
-## ⚙️ Drivers (Register-Level Design)
+## 🗂️ Notes Index
 
-All drivers are:
+**Boot and memory**
 
-* Implemented using **direct register access**
-* Designed for **clarity and reuse**
-* Structured for **scalable firmware systems**
+* [`RESET_TO_MAIN_FLOW.md`](notes/RESET_TO_MAIN_FLOW.md)
+* [`LINKER_SCRIPT_AND_MEMORY_INIT.md`](notes/LINKER_SCRIPT_AND_MEMORY_INIT.md)
+* [`SYSTEM_ARCHITECTURE_AND_MEMORY_MAP.md`](notes/SYSTEM_ARCHITECTURE_AND_MEMORY_MAP.md)
+* [`CPU_CORE.md`](notes/CPU_CORE.md)
 
-### Example APIs
+**Core topics**
 
-```c
-gpio_configure_pin();
-gpio_write_high();
-gpio_write_low();
-```
+* [`CLOCK_SYSTEM.md`](notes/CLOCK_SYSTEM.md)
+* [`REGISTER_LEVEL_PROGRAMMING.md`](notes/REGISTER_LEVEL_PROGRAMMING.md)
+* [`INTERRUPTS_AND_NVIC.md`](notes/INTERRUPTS_AND_NVIC.md)
+* [`FIRMWARE_ARCHITECTURE.md`](notes/FIRMWARE_ARCHITECTURE.md)
+* [`RTOS_VS_BARE_METAL.md`](notes/RTOS_VS_BARE_METAL.md)
+
+**Peripherals**
+
+* [`ADC_POLLING_VS_DMA.md`](notes/ADC_POLLING_VS_DMA.md)
+* [`DMA.md`](notes/DMA.md)
+* [`CAN_BUS_NOTES.md`](notes/CAN_BUS_NOTES.md)
+* [`nvram-manager.md`](notes/nvram-manager.md)
+
+**Debugging**
+
+* [`DEBUGGING_BEFORE_MAIN.md`](notes/DEBUGGING_BEFORE_MAIN.md)
+* [`DEBUGGING_CASE_STUDIES.md`](notes/DEBUGGING_CASE_STUDIES.md)
+* [`debugging-peripherals.md`](notes/debugging-peripherals.md)
+
+---
+
+## ⚙️ Drivers
+
+* [`gpio`](drivers/gpio)
+* [`timer_counter`](drivers/timer_counter)
+* [`sercom`](drivers/sercom)
+* [`i2c`](drivers/i2c)
+* [`spi`](drivers/spi)
+* [`rtc_timer`](drivers/rtc_timer)
+
+All use direct register access. They have not all been tested on hardware.
 
 ---
 
 ## 📂 Examples
 
-### 🔹 GPIO Blink
-
-**Location:**
-`examples/gpio_blink/main.c`
-
-**Demonstrates:**
-
-* Driver-based GPIO configuration
-* Clean application-to-driver interaction
-* Hardware validation using simple delay
-
----
-
-### 🔹 USART Echo
-
-**Location:**
-`examples/sercom7_usart_echo/main.c`
-
-**Demonstrates:**
-
-* Serial communication
-* Peripheral initialization
-* Data flow validation
+| Example | Shows |
+|---|---|
+| [`gpio_blink`](examples/gpio_blink) | LED output with the GPIO driver |
+| [`tc_blink`](examples/tc_blink) | Timer compare polling |
+| [`rtc_blink`](examples/rtc_blink) | Periodic RTC compare |
+| [`spi_loopback`](examples/spi_loopback) | SPI transfer check |
+| [`i2c_scan`](examples/i2c_scan) | Device discovery on I2C |
+| [`sercom7_usart_echo`](examples/sercom7_usart_echo) | Blocking serial echo |
+| [`uart_rx_interrupt`](examples/uart_rx_interrupt) | Serial receive with a ring buffer |
 
 ---
 
@@ -283,7 +266,7 @@ These concepts directly apply to:
 
 ## 🛠️ Future Enhancements
 
-* Interrupt and DMA support in the serial drivers
+* Interrupt support beyond UART receive, and DMA in the serial drivers
 * Timeouts for the remaining hardware waits
 * 8-bit and 32-bit timer modes
 * Testing on hardware
@@ -300,11 +283,7 @@ Needs `arm-none-eabi-gcc` with newlib. Each example is linked into `out/<name>.e
 
 ## 🤝 Contributing
 
-Contributions are welcome if they:
-
-* Improve clarity
-* Add real debugging insights
-* Follow clean firmware practices
+See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ---
 
